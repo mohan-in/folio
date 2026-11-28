@@ -145,6 +145,7 @@ class _AllocationChartCarouselState extends State<AllocationChartCarousel> {
 
     final sortedAssets = [...assets]
       ..sort((a, b) => b.currentValue.compareTo(a.currentValue));
+    final colorMap = AppColors.assetColorMap(assets);
 
     return [
       _ChartPage(
@@ -152,11 +153,11 @@ class _AllocationChartCarouselState extends State<AllocationChartCarousel> {
         chart: AllocationDonutChart(
           showPercentageInLegend: false,
           slices: [
-            for (var i = 0; i < sortedAssets.length; i++)
+            for (final asset in sortedAssets)
               AllocationSlice(
-                label: sortedAssets[i].name,
-                value: sortedAssets[i].currentValue,
-                color: AppColors.chartPalette[i % AppColors.chartPalette.length],
+                label: asset.name,
+                value: asset.currentValue,
+                color: colorMap[asset.id]!,
               ),
           ],
         ),

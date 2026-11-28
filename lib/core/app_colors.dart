@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../domain/models/asset.dart';
 
 /// Shared color palette used across the portfolio tracker UI.
 abstract final class AppColors {
@@ -31,4 +32,14 @@ abstract final class AppColors {
     pink,
     teal,
   ];
+
+  /// Maps each asset ID to its consistent slice/weight color ordered by value descending.
+  static Map<String, Color> assetColorMap(List<PortfolioAsset> assets) {
+    final sorted = [...assets]
+      ..sort((a, b) => b.currentValue.compareTo(a.currentValue));
+    return {
+      for (var i = 0; i < sorted.length; i++)
+        sorted[i].id: chartPalette[i % chartPalette.length],
+    };
+  }
 }

@@ -13,6 +13,7 @@ class DashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final portfolio = ref.watch(portfolioProvider);
+    final assetColors = AppColors.assetColorMap(portfolio.assets);
 
     return Scaffold(
       appBar: AppBar(
@@ -20,13 +21,14 @@ class DashboardScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'My Portfolio',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+              'Folio',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
-            Text(
-              portfolio.isRefreshingNav ? 'Updating NAVs...' : 'Offline Portfolio Tracker',
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.normal),
-            ),
+            if (portfolio.isRefreshingNav)
+              const Text(
+                'Updating NAVs...',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.normal),
+              ),
           ],
         ),
         actions: [
@@ -114,6 +116,8 @@ class DashboardScreen extends ConsumerWidget {
                   final asset = portfolio.assets[index];
                   return AssetCard(
                     asset: asset,
+                    totalPortfolioValue: portfolio.totalValue,
+                    weightColor: assetColors[asset.id],
                     onTap: () {
                       showDialog(
                         context: context,
