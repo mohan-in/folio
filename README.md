@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # portfolio_tracker
 
 A new Flutter project.
@@ -15,3 +16,7 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# folio
+Portfolio tracker
+>>>>>>> ee2d9571f2b22d9d55d5d5111ea52a4039f02374
